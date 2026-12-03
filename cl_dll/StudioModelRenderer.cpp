@@ -57,10 +57,10 @@ void CStudioModelRenderer::Init()
 	IEngineStudio.GetModelCounters(&m_pStudioModelCount, &m_pModelsDrawn);
 
 	// Get pointers to engine data structures
-	m_pbonetransform = (float(*)[MAXSTUDIOBONES][3][4])IEngineStudio.StudioGetBoneTransform();
-	m_plighttransform = (float(*)[MAXSTUDIOBONES][3][4])IEngineStudio.StudioGetLightTransform();
-	m_paliastransform = (float(*)[3][4])IEngineStudio.StudioGetAliasTransform();
-	m_protationmatrix = (float(*)[3][4])IEngineStudio.StudioGetRotationMatrix();
+	m_pbonetransform = (float (*)[MAXSTUDIOBONES][3][4])IEngineStudio.StudioGetBoneTransform();
+	m_plighttransform = (float (*)[MAXSTUDIOBONES][3][4])IEngineStudio.StudioGetLightTransform();
+	m_paliastransform = (float (*)[3][4])IEngineStudio.StudioGetAliasTransform();
+	m_protationmatrix = (float (*)[3][4])IEngineStudio.StudioGetRotationMatrix();
 }
 
 /*

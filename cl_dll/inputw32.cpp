@@ -229,7 +229,9 @@ void MousePos_ThreadFunction()
 					lock,
 					std::chrono::milliseconds{(int)m_mousethread_sleep->value},
 					[]()
-					{ return s_MouseThread.QuittingTime; }))
+					{
+						return s_MouseThread.QuittingTime;
+					}))
 			{
 				break;
 			}
@@ -708,10 +710,10 @@ void DLLEXPORT IN_ClearStates()
 	mouse_oldbuttonstate = 0;
 }
 
-/* 
-=============== 
-IN_StartupJoystick 
-=============== 
+/*
+===============
+IN_StartupJoystick
+===============
 */
 void IN_StartupJoystick()
 {
@@ -924,10 +926,10 @@ void IN_Commands()
 }
 
 
-/* 
-=============== 
+/*
+===============
 IN_ReadJoystick
-=============== 
+===============
 */
 bool IN_ReadJoystick()
 {

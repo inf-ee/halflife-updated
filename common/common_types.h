@@ -13,9 +13,9 @@
 *	Common data types
 */
 
-#if defined( _MSC_VER ) && _MSC_VER < 1920
+#if defined(_MSC_VER) && _MSC_VER < 1920
 // See _ENABLE_ATOMIC_ALIGNMENT_FIX comment in <atomic> header file to understand why "alignas( 8 )" is here
-struct alignas( 8 ) Point
+struct alignas(8) Point
 #else
 struct Point
 #endif

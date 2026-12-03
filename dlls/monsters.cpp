@@ -1,9 +1,9 @@
 /***
 *
 *	Copyright (c) 1996-2001, Valve LLC. All rights reserved.
-*	
-*	This product contains software technology licensed from Id 
-*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc. 
+*
+*	This product contains software technology licensed from Id
+*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc.
 *	All Rights Reserved.
 *
 *   This source code contains proprietary and confidential information of
@@ -184,7 +184,7 @@ void CBaseMonster::BarnacleVictimReleased()
 	// alive. That is until taking certain types of damage (club, explosives)
 	// while some don't work (bullets).
 	// To restore the original behavior/bug, remove this condition.
-	if ( !HasMemory( bits_MEMORY_KILLED ) && (pev->deadflag == DEAD_NO) && pev->health > 0 )
+	if (!HasMemory(bits_MEMORY_KILLED) && (pev->deadflag == DEAD_NO) && pev->health > 0)
 		m_IdealMonsterState = MONSTERSTATE_IDLE;
 
 	pev->velocity = g_vecZero;
@@ -2304,7 +2304,7 @@ bool CBaseMonster::FindCover(Vector vecThreat, Vector vecViewOffset, float flMin
 						/*
 						MESSAGE_BEGIN( MSG_BROADCAST, SVC_TEMPENTITY );
 							WRITE_BYTE( TE_SHOWLINE);
-							
+
 							WRITE_COORD( node.m_vecOrigin.x );
 							WRITE_COORD( node.m_vecOrigin.y );
 							WRITE_COORD( node.m_vecOrigin.z );
@@ -3057,7 +3057,7 @@ bool CBaseMonster::FCheckAITrigger()
 		break;
 		/*
 
-  // !!!UNDONE - no persistant game state that allows us to track these two. 
+  // !!!UNDONE - no persistant game state that allows us to track these two.
 
 	case AITRIGGER_SQUADMEMBERDIE:
 		break;

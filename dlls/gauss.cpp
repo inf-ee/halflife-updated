@@ -1,9 +1,9 @@
 /***
 *
 *	Copyright (c) 1996-2001, Valve LLC. All rights reserved.
-*	
-*	This product contains software technology licensed from Id 
-*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc. 
+*
+*	This product contains software technology licensed from Id
+*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc.
 *	All Rights Reserved.
 *
 *   Use, distribution, and modification of this source code and/or resulting
@@ -374,8 +374,8 @@ void CGauss::Fire(Vector vecOrigSrc, Vector vecDir, float flDamage)
 	SendStopEvent(false);
 
 
-	/*ALERT( at_console, "%f %f %f\n%f %f %f\n", 
-		vecSrc.x, vecSrc.y, vecSrc.z, 
+	/*ALERT( at_console, "%f %f %f\n%f %f %f\n",
+		vecSrc.x, vecSrc.y, vecSrc.z,
 		vecDest.x, vecDest.y, vecDest.z );*/
 
 

@@ -1,9 +1,9 @@
 /***
 *
 *	Copyright (c) 1996-2002, Valve LLC. All rights reserved.
-*	
-*	This product contains software technology licensed from Id 
-*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc. 
+*
+*	This product contains software technology licensed from Id
+*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc.
 *	All Rights Reserved.
 *
 *   Use, distribution, and modification of this source code and/or resulting
@@ -28,7 +28,7 @@
 HSPRITE LoadSprite(const char* pszName)
 {
 	int iRes;
-	char sz[256]; 
+	char sz[256];
 
 	if (ScreenWidth > 2560 && ScreenHeight > 1600)
 		iRes = 2560;

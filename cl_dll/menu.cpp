@@ -1,9 +1,9 @@
 /***
 *
 *	Copyright (c) 1996-2002, Valve LLC. All rights reserved.
-*	
-*	This product contains software technology licensed from Id 
-*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc. 
+*
+*	This product contains software technology licensed from Id
+*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc.
 *	All Rights Reserved.
 *
 *   Use, distribution, and modification of this source code and/or resulting
@@ -145,8 +145,8 @@ bool CHudMenu::Draw(float flTime)
 		return true;
 
 	SCREENINFO screenInfo;
-	screenInfo.iSize = sizeof( SCREENINFO );
-	gEngfuncs.pfnGetScreenInfo( &screenInfo );
+	screenInfo.iSize = sizeof(SCREENINFO);
+	gEngfuncs.pfnGetScreenInfo(&screenInfo);
 
 	// draw the menu, along the left-hand side of the screen
 
@@ -162,7 +162,7 @@ bool CHudMenu::Draw(float flTime)
 	int nFontHeight = V_max(12, screenInfo.iCharHeight);
 
 	// center it
-	int y = (ScreenHeight/2) - ((nlc/2)* nFontHeight) - (3 * nFontHeight + nFontHeight / 3); // make sure it is above the say text
+	int y = (ScreenHeight / 2) - ((nlc / 2) * nFontHeight) - (3 * nFontHeight + nFontHeight / 3); // make sure it is above the say text
 
 	menu_r = 255;
 	menu_g = 255;
