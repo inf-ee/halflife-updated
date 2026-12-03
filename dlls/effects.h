@@ -39,7 +39,7 @@ public:
 	int ObjectCaps() override
 	{
 		int flags = 0;
-		if (pev->spawnflags & SF_SPRITE_TEMPORARY)
+		if ((pev->spawnflags & SF_SPRITE_TEMPORARY) != 0)
 			flags = FCAP_DONT_SAVE;
 		return (CBaseEntity::ObjectCaps() & ~FCAP_ACROSS_TRANSITION) | flags;
 	}
@@ -111,7 +111,7 @@ public:
 	int ObjectCaps() override
 	{
 		int flags = 0;
-		if (pev->spawnflags & SF_BEAM_TEMPORARY)
+		if ((pev->spawnflags & SF_BEAM_TEMPORARY) != 0)
 			flags = FCAP_DONT_SAVE;
 		return (CBaseEntity::ObjectCaps() & ~FCAP_ACROSS_TRANSITION) | flags;
 	}
