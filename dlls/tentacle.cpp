@@ -262,7 +262,7 @@ void CTentacle::Spawn()
 	//Always interpolate tentacles since they don't actually move.
 	m_EFlags |= EFLAG_SLERP;
 
-	if (pev->spawnflags & SF_TENTACLE_USE_LOWER_MODEL)
+	if ((pev->spawnflags & SF_TENTACLE_USE_LOWER_MODEL) != 0)
 	{
 		SET_MODEL(ENT(pev), "models/tentacle3.mdl");
 	}

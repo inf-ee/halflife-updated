@@ -47,7 +47,7 @@ public:
 
 	void actionPerformed(vgui::Panel* panel) override
 	{
-		if (m_iState)
+		if (0 != m_iState)
 		{
 			if (m_iState == MENU_STATSMENU)
 			{

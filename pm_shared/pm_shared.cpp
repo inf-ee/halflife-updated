@@ -2973,7 +2973,7 @@ void PM_CheckParamters()
 	//
 	// JoshA: Moved this to CheckParamters rather than working on the velocity,
 	// as otherwise it affects every integration step incorrectly.
-	if ((pmove->onground != -1) && (pmove->cmd.buttons & IN_USE))
+	if ((pmove->onground != -1) && ((pmove->cmd.buttons & IN_USE) != 0))
 	{
 		pmove->maxspeed *= 1.0f / 3.0f;
 	}

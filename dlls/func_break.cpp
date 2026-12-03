@@ -969,7 +969,7 @@ void CPushable::Move(CBaseEntity* pOther, bool push)
 		// from comment which seems wrong.
 		// Fixed to just check for USE being not set for PUSH.
 		// Should have the right effect.
-		if (push && !!(pevToucher->button & IN_USE)) // Don't push unless the player is not useing (pull)
+		if (push && (pevToucher->button & IN_USE) != 0) // Don't push unless the player is not useing (pull)
 			return;
 		playerTouch = true;
 	}
