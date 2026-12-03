@@ -767,7 +767,7 @@ void IN_StartupJoystick()
 		s_pJoystick = NULL;
 		if (joy_avail)
 		{
-			joy_avail = 0;
+			joy_avail = false;
 			gEngfuncs.Con_DPrintf("joystick not found -- driver not present\n\n");
 		}
 	}

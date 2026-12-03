@@ -712,7 +712,7 @@ void CBasePlayer::PackDeadPlayerItems()
 
 				if (pItem)
 				{
-					if (!strcmp("weapon_egon", STRING(pItem->pev->classname)))
+					if (0 == strcmp("weapon_egon", STRING(pItem->pev->classname)))
 					{
 						pWeaponBox->PackWeapon(pItem);
 
@@ -1647,7 +1647,7 @@ void CBasePlayer::Jump()
 	// If you're standing on a moving train... then add the velocity of the train to yours.
 	if (pevGround && (/*(!strcmp( "func_tracktrain", STRING(pevGround->classname))) ||
 			(!strcmp( "func_train", STRING(pevGround->classname))) ) ||*/
-						 (!strcmp("func_vehicle", STRING(pevGround->classname)))))
+						 (0 == strcmp("func_vehicle", STRING(pevGround->classname)))))
 		pev->velocity = pev->velocity + pevGround->velocity;
 }
 
@@ -1971,22 +1971,22 @@ void CBasePlayer::PreThink()
 		vel = 0;
 		if (pTrain->Classify() == CLASS_VEHICLE)
 		{
-			if (pev->button & IN_FORWARD)
+			if ((pev->button & IN_FORWARD) != 0)
 			{
 				vel = 1;
 				pTrain->Use(this, this, USE_SET, (float)vel);
 			}
-			if (pev->button & IN_BACK)
+			if ((pev->button & IN_BACK) != 0)
 			{
 				vel = -1;
 				pTrain->Use(this, this, USE_SET, (float)vel);
 			}
-			if (pev->button & IN_MOVELEFT)
+			if ((pev->button & IN_MOVELEFT) != 0)
 			{
 				vel = 20;
 				pTrain->Use(this, this, USE_SET, (float)vel);
 			}
-			if (pev->button & IN_MOVERIGHT)
+			if ((pev->button & IN_MOVERIGHT) != 0)
 			{
 				vel = 30;
 				pTrain->Use(this, this, USE_SET, (float)vel);

@@ -454,7 +454,7 @@ void CBasePlayerItem::FallThink()
 	// This weapon is an egon, it has no owner and we're in busting mode, so just remove it when it hits the ground
 	if (IsBustingGame() && FNullEnt(pev->owner))
 	{
-		if (!strcmp("weapon_egon", STRING(pev->classname)))
+		if (0 == strcmp("weapon_egon", STRING(pev->classname)))
 		{
 			UTIL_Remove(this);
 		}

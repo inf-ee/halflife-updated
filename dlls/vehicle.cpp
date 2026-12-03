@@ -129,7 +129,7 @@ void CFuncVehicle ::Blocked(CBaseEntity* pOther)
 		float deltaSpeed = fabs(pev->speed);
 		if (deltaSpeed > 50)
 			deltaSpeed = 50;
-		if (!pevOther->velocity.z)
+		if (0 == pevOther->velocity.z)
 			pevOther->velocity.z += deltaSpeed;
 		return;
 	}
@@ -300,7 +300,7 @@ void CFuncVehicle ::Use(CBaseEntity* pActivator, CBaseEntity* pCaller, USE_TYPE 
 void CFuncVehicle ::StopSound(void)
 {
 	// if sound playing, stop it
-	if (m_soundPlaying && pev->noise)
+	if (0 != m_soundPlaying && !FStringNull(pev->noise))
 	{
 		unsigned short us_encode;
 		unsigned short us_sound = ((unsigned short)(m_sounds) & 0x0007) << 12;
@@ -322,7 +322,7 @@ void CFuncVehicle ::UpdateSound(void)
 {
 	float flpitch;
 
-	if (!pev->noise)
+	if (FStringNull(pev->noise))
 		return;
 
 	flpitch = VEHICLE_STARTPITCH + (abs(pev->speed) * (VEHICLE_MAXPITCH - VEHICLE_STARTPITCH) / VEHICLE_MAXSPEED);
@@ -330,7 +330,7 @@ void CFuncVehicle ::UpdateSound(void)
 	if (flpitch > VEHICLE_MAXPITCH)
 		flpitch = VEHICLE_MAXPITCH;
 
-	if (!m_soundPlaying)
+	if (0 == m_soundPlaying)
 	{
 		// play startup sound for train
 		if (m_sounds < 5)
@@ -478,7 +478,7 @@ void CFuncVehicle ::CollisionDetection(void)
 				m_vSurfaceNormal.z = 0;
 				pev->speed = pev->speed * 0.99;
 			}
-			else if ((tr.vecPlaneNormal.z < 0.65) || (tr.fStartSolid))
+			else if ((tr.vecPlaneNormal.z < 0.65) || (0 != tr.fStartSolid))
 				pev->speed = pev->speed * -1;
 			else
 				m_vSurfaceNormal = tr.vecPlaneNormal;
@@ -499,7 +499,7 @@ void CFuncVehicle ::CollisionDetection(void)
 					m_vSurfaceNormal.z = 0;
 					pev->speed = pev->speed * 0.99;
 				}
-				else if ((tr.vecPlaneNormal.z < 0.65) || (tr.fStartSolid))
+				else if ((tr.vecPlaneNormal.z < 0.65) || (0 != tr.fStartSolid))
 					pev->speed = pev->speed * -1;
 				else
 					m_vSurfaceNormal = tr.vecPlaneNormal;
@@ -516,7 +516,7 @@ void CFuncVehicle ::CollisionDetection(void)
 					m_vSurfaceNormal.z = 0;
 					pev->speed = pev->speed * 0.99;
 				}
-				else if ((tr.vecPlaneNormal.z < 0.65) || (tr.fStartSolid))
+				else if ((tr.vecPlaneNormal.z < 0.65) || (0 != tr.fStartSolid))
 					pev->speed = pev->speed * -1;
 				else
 					m_vSurfaceNormal = tr.vecPlaneNormal;
@@ -536,7 +536,7 @@ void CFuncVehicle ::CollisionDetection(void)
 				m_vSurfaceNormal.z = 0;
 				pev->speed = pev->speed * 0.99;
 			}
-			else if ((tr.vecPlaneNormal.z < 0.65) || (tr.fStartSolid))
+			else if ((tr.vecPlaneNormal.z < 0.65) || (0 != tr.fStartSolid))
 				pev->speed = pev->speed * -1;
 			else
 				m_vSurfaceNormal = tr.vecPlaneNormal;
@@ -553,7 +553,7 @@ void CFuncVehicle ::CollisionDetection(void)
 					m_vSurfaceNormal.z = 0;
 					pev->speed = pev->speed * 0.99;
 				}
-				else if ((tr.vecPlaneNormal.z < 0.65) || (tr.fStartSolid))
+				else if ((tr.vecPlaneNormal.z < 0.65) || (0 != tr.fStartSolid))
 					pev->speed = pev->speed * -1;
 				else
 					m_vSurfaceNormal = tr.vecPlaneNormal;
@@ -571,7 +571,7 @@ void CFuncVehicle ::CollisionDetection(void)
 					m_vSurfaceNormal.z = 0;
 					pev->speed = pev->speed * 0.99;
 				}
-				else if ((tr.vecPlaneNormal.z < 0.65) || (tr.fStartSolid))
+				else if ((tr.vecPlaneNormal.z < 0.65) || (0 != tr.fStartSolid))
 					pev->speed = pev->speed * -1;
 				else
 					m_vSurfaceNormal = tr.vecPlaneNormal;
@@ -590,11 +590,11 @@ void CFuncVehicle ::TerrainFollowing(void)
 	{
 		m_vSurfaceNormal = tr.vecPlaneNormal;
 	}
-	else if (tr.fInWater)
+	else if (0 != tr.fInWater)
 	{
 		m_vSurfaceNormal = Vector(0, 0, 1);
 	}
-	else if (tr.fStartSolid)
+	else if (0 != tr.fStartSolid)
 	{
 		//		ALERT(at_console,"I'm underground\n!");
 	}
@@ -653,7 +653,7 @@ void CFuncVehicle ::Next(void)
 		}
 	}
 
-	if (!pev->speed)
+	if (0 == pev->speed)
 	{
 		m_iTurnAngle = 0;
 		pev->avelocity = g_vecZero;
@@ -792,7 +792,7 @@ void CFuncVehicle::DeadEnd(void)
 	if (pTrack)
 	{
 		ALERT(at_aiconsole, "at %s\n", STRING(pTrack->pev->targetname));
-		if (pTrack->pev->netname)
+		if (!FStringNull(pTrack->pev->netname))
 			FireTargets(STRING(pTrack->pev->netname), this, this, USE_TOGGLE, 0);
 	}
 	else
@@ -813,7 +813,7 @@ bool CFuncVehicle ::OnControls(entvars_t* pevTest)
 {
 	Vector offset = pevTest->origin - pev->origin;
 
-	if (pev->spawnflags & SF_TRACKTRAIN_NOCONTROL)
+	if ((pev->spawnflags & SF_TRACKTRAIN_NOCONTROL) != 0)
 		return false;
 
 	// Transform offset into local coordinates
@@ -850,14 +850,14 @@ void CFuncVehicle ::Find(void)
 
 	Vector look = nextPos;
 	look.z -= m_height;
-	m_ppath->LookAhead(&look, m_length, 0);
+	m_ppath->LookAhead(&look, m_length, false);
 	look.z += m_height;
 
 	pev->angles = UTIL_VecToAngles(look - nextPos);
 	// The train actually points west
 	pev->angles.y += 180;
 
-	if (pev->spawnflags & SF_TRACKTRAIN_NOPITCH)
+	if ((pev->spawnflags & SF_TRACKTRAIN_NOPITCH) != 0)
 		pev->angles.x = 0;
 	UTIL_SetOrigin(pev, nextPos);
 	NextThink(pev->ltime + 0.1, false);
@@ -879,7 +879,7 @@ void CFuncVehicle ::NearestPath(void)
 	while ((pTrack = UTIL_FindEntityInSphere(pTrack, pev->origin, 1024)) != NULL)
 	{
 		// filter out non-tracks
-		if (!(pTrack->pev->flags & (FL_CLIENT | FL_MONSTER)) && FClassnameIs(pTrack->pev, "path_track"))
+		if ((pTrack->pev->flags & (FL_CLIENT | FL_MONSTER)) == 0 && FClassnameIs(pTrack->pev, "path_track"))
 		{
 			dist = (pev->origin - pTrack->pev->origin).Length();
 			if (dist < closest)
@@ -970,7 +970,7 @@ void CFuncVehicle ::Spawn()
 	if (FStringNull(pev->target))
 		ALERT(at_console, "Vehicle with no target");
 
-	if (pev->spawnflags & SF_TRACKTRAIN_PASSABLE)
+	if ((pev->spawnflags & SF_TRACKTRAIN_PASSABLE) != 0)
 		pev->solid = SOLID_NOT;
 	else
 		pev->solid = SOLID_BSP;

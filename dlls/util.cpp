@@ -1788,11 +1788,11 @@ unsigned _rotr(unsigned val, int shift)
 	shift &= 0x1f; /* modulo 32 -- this will also make
 										   negative shifts work */
 
-	while (shift--)
+	while (0 != shift--)
 	{
 		lobit = num & 1; /* get high bit */
 		num >>= 1;		 /* shift right one bit */
-		if (lobit)
+		if (0 != lobit)
 			num |= 0x80000000; /* set hi bit if lo bit was set */
 	}
 
