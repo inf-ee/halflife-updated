@@ -1,9 +1,9 @@
 /***
 *
 *	Copyright (c) 1996-2001, Valve LLC. All rights reserved.
-*	
-*	This product contains software technology licensed from Id 
-*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc. 
+*
+*	This product contains software technology licensed from Id
+*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc.
 *	All Rights Reserved.
 *
 *   Use, distribution, and modification of this source code and/or resulting
@@ -826,7 +826,9 @@ static void LoadAllMaps()
 			mapName.resize(mapName.size() - 4);
 
 			if (std::find_if(g_MapsToLoad.begin(), g_MapsToLoad.end(), [=](const auto& candidate)
-					{ return 0 == stricmp(candidate.c_str(), mapName.c_str()); }) == g_MapsToLoad.end())
+					{
+						return 0 == stricmp(candidate.c_str(), mapName.c_str());
+					}) == g_MapsToLoad.end())
 			{
 				g_MapsToLoad.push_back(std::move(mapName));
 			}
@@ -836,7 +838,9 @@ static void LoadAllMaps()
 
 		// Sort in reverse order so the first map in alphabetic order is loaded first.
 		std::sort(g_MapsToLoad.begin(), g_MapsToLoad.end(), [](const auto& lhs, const auto& rhs)
-			{ return rhs < lhs; });
+			{
+				return rhs < lhs;
+			});
 	}
 
 	if (!g_MapsToLoad.empty())
@@ -878,7 +882,9 @@ void InitMapLoadingUtils()
 	g_engfuncs.pfnAddServerCommand("sv_load_all_maps", &LoadAllMaps);
 	// Escape hatch in case the command is executed in error.
 	g_engfuncs.pfnAddServerCommand("sv_stop_loading_all_maps", []()
-		{ g_MapsToLoad.clear(); });
+		{
+			g_MapsToLoad.clear();
+		});
 }
 
 static bool g_LastAllowBunnyHoppingState = false;
@@ -1220,7 +1226,7 @@ we could also use the pas/ pvs that we set in SetupVisibility, if we wanted to. 
 */
 int AddToFullPack(struct entity_state_s* state, int e, edict_t* ent, edict_t* host, int hostflags, int player, unsigned char* pSet)
 {
-	// Entities with an index greater than this will corrupt the client's heap because 
+	// Entities with an index greater than this will corrupt the client's heap because
 	// the index is sent with only 11 bits of precision (2^11 == 2048).
 	// So we don't send them, just like having too many entities would result
 	// in the entity not being sent.
@@ -1517,7 +1523,7 @@ void Entity_FieldInit(struct delta_s* pFields)
 ==================
 Entity_Encode
 
-Callback for sending entity_state_t info over network. 
+Callback for sending entity_state_t info over network.
 FIXME:  Move to script
 ==================
 */
@@ -1588,7 +1594,7 @@ void Player_FieldInit(struct delta_s* pFields)
 ==================
 Player_Encode
 
-Callback for sending entity_state_t for players info over network. 
+Callback for sending entity_state_t for players info over network.
 ==================
 */
 void Player_Encode(struct delta_s* pFields, const unsigned char* from, const unsigned char* to)
@@ -1669,7 +1675,7 @@ void Custom_Entity_FieldInit(struct delta_s* pFields)
 ==================
 Custom_Encode
 
-Callback for sending entity_state_t info ( for custom entities ) over network. 
+Callback for sending entity_state_t info ( for custom entities ) over network.
 FIXME:  Move to script
 ==================
 */
@@ -2042,7 +2048,7 @@ AllowLagCompensation
  The game .dll should return 1 if lag compensation should be allowed ( could also just set
   the sv_unlag cvar.
  Most games right now should return 0, until client-side weapon prediction code is written
-  and tested for them ( note you can predict weapons, but not do lag compensation, too, 
+  and tested for them ( note you can predict weapons, but not do lag compensation, too,
   if you want.
 ================================
 */

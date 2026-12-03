@@ -294,7 +294,7 @@ void Beams()
 /*
 =========================
 HUD_CreateEntities
-	
+
 Gives us a chance to add additional entities to the render this frame
 =========================
 */
@@ -739,7 +739,7 @@ finish:
 HUD_GetUserEntity
 
 If you specify negative numbers for beam start and end point entities, then
-  the engine will call back into this function requesting a pointer to a cl_entity_t 
+  the engine will call back into this function requesting a pointer to a cl_entity_t
   object that describes the entity to attach the beam onto.
 
 Indices must start at 1, not zero.
