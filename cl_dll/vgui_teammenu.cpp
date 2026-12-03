@@ -237,7 +237,7 @@ void CTeamMenuPanel::Update()
 				if (iTotal > 0)
 				{
 					// Set the text of the info Panel
-					char szText[ ((MAX_PLAYER_NAME_LENGTH + 3) * 31) + 256 ]; 
+					char szText[ ((MAX_PLAYER_NAME_LENGTH + 3) * 31) + 256 ];
 					if (iTotal == 1)
 						sprintf(szText, "%s: %d Player (%d points)", gViewPort->GetTeamName(i), iTotal, g_TeamInfo[i].frags );
 					else

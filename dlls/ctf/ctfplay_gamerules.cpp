@@ -359,19 +359,25 @@ static void ForEachPlayerCTFPowerup(CBasePlayer* pPlayer, ItemCallback callback)
 void RespawnPlayerCTFPowerups(CBasePlayer* pPlayer, bool bForceRespawn)
 {
 	ForEachPlayerCTFPowerup(pPlayer, [=](auto pPlayer, auto pItem)
-		{ pItem->DropItem(pPlayer, bForceRespawn); });
+		{
+			pItem->DropItem(pPlayer, bForceRespawn);
+		});
 }
 
 void ScatterPlayerCTFPowerups(CBasePlayer* pPlayer)
 {
 	ForEachPlayerCTFPowerup(pPlayer, [=](auto pPlayer, auto pItem)
-		{ pItem->ScatterItem(pPlayer); });
+		{
+			pItem->ScatterItem(pPlayer);
+		});
 }
 
 void DropPlayerCTFPowerup(CBasePlayer* pPlayer)
 {
 	ForEachPlayerCTFPowerup(pPlayer, [=](auto pPlayer, auto pItem)
-		{ pItem->ThrowItem(pPlayer); });
+		{
+			pItem->ThrowItem(pPlayer);
+		});
 }
 
 void FlushCTFPowerupTimes()
@@ -955,7 +961,9 @@ void CHalfLifeCTFplay::ClientUserInfoChanged(CBasePlayer* pPlayer, char* infobuf
 			if (0 != strcmp(pszNewModel, pPlayer->m_szTeamModel))
 			{
 				if (std::any_of(team_chars.begin(), team_chars.end(), [=](auto pszChar)
-						{ return 0 == strcmp(pPlayer->m_szTeamModel, pszChar); }))
+						{
+							return 0 == strcmp(pPlayer->m_szTeamModel, pszChar);
+						}))
 				{
 					auto pszPlayerName = STRING(pPlayer->pev->netname);
 					if (pszPlayerName && '\0' != *pszPlayerName)
@@ -1262,12 +1270,16 @@ void CHalfLifeCTFplay::ChangePlayerTeam(CBasePlayer* pPlayer, const char* pCharN
 		auto team = CTFTeam::None;
 
 		if (std::any_of(team_chars.begin(), team_chars.begin() + team_chars.size() / 2, [=](auto pszChar)
-				{ return !strcmp(pCharName, pszChar); }))
+				{
+					return !strcmp(pCharName, pszChar);
+				}))
 		{
 			team = CTFTeam::BlackMesa;
 		}
 		else if (std::any_of(team_chars.begin() + team_chars.size() / 2, team_chars.end(), [=](auto pszChar)
-					 { return !strcmp(pCharName, pszChar); }))
+					 {
+						 return !strcmp(pCharName, pszChar);
+					 }))
 		{
 			team = CTFTeam::OpposingForce;
 		}

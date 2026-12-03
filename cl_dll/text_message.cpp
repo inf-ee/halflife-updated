@@ -1,9 +1,9 @@
 /***
 *
 *	Copyright (c) 1996-2002, Valve LLC. All rights reserved.
-*	
-*	This product contains software technology licensed from Id 
-*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc. 
+*
+*	This product contains software technology licensed from Id
+*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc.
 *	All Rights Reserved.
 *
 *   Use, distribution, and modification of this source code and/or resulting
@@ -69,7 +69,9 @@ char* CHudTextMessage::LocaliseTextString(const char* msg, char* dst_buffer, int
 
 			{
 				const auto end = std::find_if_not(src, src + std::strlen(src), [](auto c)
-					{ return (c >= 'A' && c <= 'z') || (c >= '0' && c <= '9'); });
+					{
+						return (c >= 'A' && c <= 'z') || (c >= '0' && c <= '9');
+					});
 
 				const std::size_t nameLength = end - src;
 

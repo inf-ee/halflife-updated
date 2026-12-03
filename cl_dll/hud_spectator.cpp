@@ -47,7 +47,7 @@ extern Vector v_sim_org;   // last sim origin
 //Same color as in TeamFortressViewport::UpdateSpectatorPanel
 float DefaultPlayerColor[3] = {143 / 255.f, 143 / 255.f, 54 / 255.f};
 
-#if 0 
+#if 0
 const char *GetSpectatorLabel ( int iMode )
 {
 	switch ( iMode )
@@ -60,7 +60,7 @@ const char *GetSpectatorLabel ( int iMode )
 
 		case OBS_ROAMING:
 			return "#OBS_ROAMING";
-		
+
 		case OBS_IN_EYE:
 			return "#OBS_IN_EYE";
 

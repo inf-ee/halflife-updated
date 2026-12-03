@@ -1,9 +1,9 @@
 /***
 *
 *	Copyright (c) 1996-2001, Valve LLC. All rights reserved.
-*	
-*	This product contains software technology licensed from Id 
-*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc. 
+*
+*	This product contains software technology licensed from Id
+*	Software, Inc. ("Id Technology").  Id Technology (c) 1996 Id Software, Inc.
 *	All Rights Reserved.
 *
 *   Use, distribution, and modification of this source code and/or resulting
@@ -1790,7 +1790,7 @@ void CSaveRestoreBuffer::BufferRewind(int size)
 extern "C" {
 unsigned _rotr(unsigned val, int shift)
 {
-	unsigned lobit;	 /* non-zero means lo bit set */
+	unsigned lobit;		/* non-zero means lo bit set */
 	unsigned num = val; /* number to rotate */
 
 	shift &= 0x1f; /* modulo 32 -- this will also make
